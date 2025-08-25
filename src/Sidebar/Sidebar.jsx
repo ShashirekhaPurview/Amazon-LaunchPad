@@ -6,10 +6,11 @@ import {
   FileText, 
   AlertTriangle, 
   Users,
-  ChevronLeft
+  ChevronLeft,
+  LogOut
 } from 'lucide-react';
 
-const Sidebar = ({ activeItem, onItemClick, isOpen, onToggle }) => {
+const Sidebar = ({ activeItem, onItemClick, isOpen, onToggle, onLogout }) => {
   const menuItems = [
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
     { id: 'monitoring', label: 'Monitoring', icon: Monitor },
@@ -49,7 +50,6 @@ const Sidebar = ({ activeItem, onItemClick, isOpen, onToggle }) => {
           {menuItems.map((item) => {
             const Icon = item.icon;
             const isActive = activeItem === item.id;
-            
             return (
               <li key={item.id}>
                 <button
@@ -68,6 +68,18 @@ const Sidebar = ({ activeItem, onItemClick, isOpen, onToggle }) => {
           })}
         </ul>
       </nav>
+
+      {/* Footer: Logout */}
+      <div className="p-4 border-t border-gray-700">
+        <button
+          onClick={onLogout}
+          className="w-full flex items-center justify-center space-x-2 px-3 py-2.5 rounded-lg bg-gray-800 text-gray-200 hover:bg-red-600 hover:text-white transition-colors"
+          title="Logout"
+        >
+          <LogOut size={18} />
+          <span className="text-sm font-medium">Logout</span>
+        </button>
+      </div>
     </div>
   );
 };

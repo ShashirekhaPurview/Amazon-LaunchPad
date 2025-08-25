@@ -22,7 +22,7 @@ function App() {
     setIsLoading(true);
     setError('');
     setTimeout(() => {
-      if (email === 'admin@example.com' && password === 'password') {
+      if (email === 'admin@gmail.com' && password === 'admin') {
         setIsAuthenticated(true);
       } else {
         setError('Invalid email or password.');
@@ -71,6 +71,11 @@ function App() {
               onItemClick={handleMenuClick}
               isOpen={sidebarOpen}
               onToggle={toggleSidebar}
+              onLogout={() => {
+                // optional: reset any other app state here
+                // e.g., setActiveMenuItem('dashboard');
+                setIsAuthenticated(false); // this will show <LoginPage />
+              }}
             />
           </div>
 

@@ -109,7 +109,7 @@ const VehicleDisplay = ({
         <img 
           src={VehDisplayMicIcon} 
           alt="Mic" 
-          style={{ width: '36px', height: '66px' }}
+          style={{ width: '36px', height: '76px' }}
         />
       </button>
     </div>

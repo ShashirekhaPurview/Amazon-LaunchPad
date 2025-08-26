@@ -102,46 +102,62 @@ const Dashboard = () => {
         </div>
       </div>
 
-      {/* Main Operations Area (with horizontal scroll) */}
-      <div className="overflow-x-auto">
-        <div className="grid grid-cols-[180px_1fr_140px] grid-rows-[auto_36px_auto] gap-6 items-start min-w-[1400px]">
-          {/* LEFT: vehicle (row 2) */}
-          <aside className="col-start-1 row-start-2 relative">
-            <div className="absolute top-[30%] left-0 [transform:translateY(calc(-50%_-_250px))]">
-              <VehicleDisplay vehicleSpeed={vehicleSpeed} compact />
-            </div>
-          </aside>
-
-          {/* CENTER: stage */}
-          <section className="col-start-2 row-start-1 row-span-3">
-            <div className="scale-[0.95] xl:scale-100 origin-top-left">
-              {/* Launch Pads */}
-              <div className="grid grid-cols-3 gap-10 mb-4">
-                {launchPads.map(pad => (
-                  <LaunchPad key={pad.id} pad={pad} alertMuted={alertMuted} setAlertMuted={setAlertMuted} />
-                ))}
+      {/* Main Operations Area with horizontal scroll and proper minimum width */}
+      <div className="overflow-x-auto overflow-y-hidden">
+        <div className="min-w-[1400px] w-full">
+          <div className="grid grid-cols-[180px_1fr_140px] grid-rows-[auto_36px_auto] gap-6 items-start">
+            {/* LEFT: vehicle (row 2) */}
+            <aside className="col-start-1 row-start-2 relative">
+              <div className="absolute top-[30%] left-0 [transform:translateY(calc(-50%_-_250px))]">
+                <VehicleDisplay vehicleSpeed={vehicleSpeed} compact />
               </div>
-              {/* Road */}
-              <RoadWithSignals standalone className="my-0" />
-              {/* Queue Pads */}
-              <div className="grid grid-cols-3 gap-10">
-                {queuePads.map((pad, idx) => {
-                  const isLast = idx === queuePads.length - 1;
-                  return isLast ? (
-                    <div ref={lastQueuePadRef} key={pad.id}>
-                      <QueuePad pad={pad} />
+            </aside>
+
+            {/* CENTER: stage */}
+            <section className="col-start-2 row-start-1 row-span-3">
+              <div className="scale-[0.95] xl:scale-100 origin-top-left">
+                {/* Launch Pads with MINIMAL spacing */}
+                <div className="flex justify-between gap-0 mb-4 space-x-0"> {/* Changed from gap-6 to gap-0 and added space-x-0 */}
+                  {launchPads.map((pad, index) => (
+                    <div key={pad.id} className={`flex-shrink-0 ${index > 0 ? '-ml-1' : ''}`}> {/* Added negative margin for overlapping */}
+                      <LaunchPad 
+                        pad={pad} 
+                        alertMuted={alertMuted} 
+                        setAlertMuted={setAlertMuted} 
+                      />
                     </div>
-                  ) : (
-                    <QueuePad key={pad.id} pad={pad} />
-                  );
-                })}
+                  ))}
+                </div>
+                
+                {/* Road */}
+                <RoadWithSignals standalone className="my-0" />
+                
+                {/* Queue Pads with MINIMAL spacing */}
+                <div className="flex justify-between gap-4 space-x-4"> 
+                  {queuePads.map((pad, idx) => {
+                    const isLast = idx === queuePads.length - 1;
+                    return isLast ? (
+                      <div 
+                        ref={lastQueuePadRef} 
+                        key={pad.id} 
+                        className={`flex-shrink-0 ${idx > 0 ? '-ml-1' : ''}`} 
+                      >
+                        <QueuePad pad={pad} />
+                      </div>
+                    ) : (
+                      <div key={pad.id} className={`flex-shrink-0 ${idx > 0 ? '-ml-1' : ''}`}>
+                        <QueuePad pad={pad} />
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
-            </div>
-          </section>
+            </section>
 
-          {/* RIGHT: vertical entry gate beside the last queue pad */}
-          <div className="col-start-3 row-start-3">
-            <EntryGate targetRef={lastQueuePadRef} roadWidthPx={20} gapPx={8}/>
+            {/* RIGHT: vertical entry gate beside the last queue pad */}
+            <div className="col-start-3 row-start-3">
+              <EntryGate targetRef={lastQueuePadRef} roadWidthPx={20} gapPx={8}/>
+            </div>
           </div>
         </div>
       </div>
